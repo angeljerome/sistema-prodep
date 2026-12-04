@@ -1,27 +1,747 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIGA | Sistema Integral de Gestión Académica</title><style>
 :root{--nav:#142c48;--blue:#0066b3;--ink:#172a40;--muted:#64758a;--line:#e2e9f1;--bg:#f3f6fa;--teal:#256d6b}*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #8bc8ff;outline-offset:2px}button:disabled{cursor:not-allowed;opacity:.5}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.shell{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#d5e3f3;display:flex;flex-direction:column;padding:28px 17px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 28px;border-bottom:1px solid #ffffff20}.mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:11px;background:#ffffff0e;color:white}.mark svg{width:27px;height:27px}.brand b{font-size:21px;letter-spacing:1px;color:white}.brand small{display:block;font-size:11px;margin-top:3px;color:#b7cce0}.nav-label{font-size:10px;letter-spacing:1.4px;font-weight:700;color:#91a9c4;margin:26px 12px 10px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{border:0;background:none;color:inherit;text-align:left;padding:12px 11px;border-radius:8px;display:flex;align-items:center;gap:12px;font-weight:500}.nav button:hover{background:#ffffff12}.nav button.active{background:#0066b3;color:#fff;font-weight:600}.nav button small{margin-left:auto;opacity:.7}.sidefoot{margin-top:auto;padding:20px 10px 0;border-top:1px solid #ffffff20;font-size:11px;color:#a7bcd2;line-height:1.6}.topbar{height:76px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);gap:15px}.crumb{font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center}.crumb b{color:var(--ink)}.profile{display:flex;gap:12px;align-items:center}.avatar{background:#e4eef8;color:#13558a;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700}.role{font-weight:600;border:none;color:var(--ink);background:transparent;max-width:220px}.profile small{display:block;color:var(--muted);font-size:10px;margin:2px 4px}.logout{border:1px solid var(--line);background:#fff;color:#54677a;padding:9px;border-radius:8px;display:grid;place-items:center}.main{padding:28px 30px 22px;max-width:1500px;margin:auto}.eyebrow{font-size:11px;color:var(--blue);font-weight:700;letter-spacing:1.1px;text-transform:uppercase}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:8px 0 24px}h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.8px}p{margin:0;line-height:1.55;color:var(--muted)}.demo{display:flex;align-items:center;gap:7px;color:#516479;background:#eaf0f7;border:1px solid #dce6f0;padding:7px 11px;border-radius:6px;font-size:11px;white-space:nowrap}.hero{background:linear-gradient(110deg,#073d70,#0066b3);color:white;border-radius:12px;padding:24px 27px;display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:21px;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:290px;height:290px;border:1px solid #ffffff18;border-radius:50%;right:-74px;top:-118px;box-shadow:0 0 0 24px #ffffff0b,0 0 0 50px #ffffff08;pointer-events:none}.hero h2{font-size:22px;margin:0 0 7px;letter-spacing:-.4px}.hero p{color:#dbeafe;font-size:13px}.hero button{z-index:1;white-space:nowrap;background:#fff;border:0;color:#064b83;padding:11px 15px;border-radius:7px;font-weight:600;display:flex;gap:8px;align-items:center}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:16px 15px;min-height:111px;display:flex;justify-content:space-between;gap:8px}.stat strong{font-size:28px;display:block;margin:8px 0 4px;letter-spacing:-1px}.stat span{color:var(--muted);font-size:12px}.stat small{font-size:10px;color:#78889b}.stat .sym{width:35px;height:35px;border-radius:8px;display:grid;place-items:center;background:#eaf3fc;color:var(--blue)}.sym.teal{background:#e7f4f0;color:var(--teal)}.sym.amber{background:#fff4df;color:#a66a16}.sym.purple{background:#f1ebfa;color:#7553a5}.columns{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:17px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}.panelhead{padding:18px 19px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h2{font-size:17px;margin:0 0 4px;letter-spacing:-.25px}.panelhead p{font-size:11px}.link{border:0;background:none;color:var(--blue);font-weight:600;font-size:12px;white-space:nowrap}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}th{background:#f7f9fc;color:#66778a;font-size:11px;font-weight:600}td,th{padding:13px 17px;border-top:1px solid #edf1f6}td{font-size:12px}td b{font-weight:600}td small{display:block;margin-top:3px;color:var(--muted)}.pill{font-size:10px;font-weight:600;border-radius:20px;padding:5px 9px;background:#e8f4ee;color:#22704e;display:inline-flex;align-items:center;gap:5px}.pill:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}.pill.warn{background:#fff3da;color:#976318}.pill.gray{background:#edf0f5;color:#607084}.pill.red{background:#fce9e8;color:#a5403c}.quick{padding:0 18px 17px;display:grid;gap:9px}.quick button{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:white;padding:11px;border-radius:8px;text-align:left;color:var(--ink)}.quick button:hover{background:#f5faff;border-color:#add1ee}.quick .qicon{display:grid;place-items:center;background:#edf4fb;color:var(--blue);width:35px;height:35px;border-radius:7px}.quick b{display:block;font-size:12px}.quick small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.quick button>svg{margin-left:auto;color:#8a9bad;width:16px}.foot{font-size:11px;color:#7b899a;margin-top:20px;display:flex;justify-content:space-between;gap:12px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 17px}.tabs button{background:#fff;color:#64758a;border:1px solid var(--line);border-radius:7px;padding:9px 12px;font-weight:600;font-size:12px}.tabs button.active{color:var(--blue);border-color:#91bce3;background:#e9f3fe}.toolbar{padding:16px 19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.search{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:7px;background:#fff;padding:9px 12px;color:var(--muted);min-width:200px}.search input{border:0;outline:0;min-width:0;width:200px}.primary,.secondary{border-radius:7px;padding:10px 14px;font-weight:600;display:inline-flex;align-items:center;gap:7px;justify-content:center}.primary{border:1px solid var(--blue);background:var(--blue);color:white}.secondary{border:1px solid var(--line);background:white;color:var(--ink)}.toolbar .primary{margin-left:auto}.notice{background:#fff7e7;border:1px solid #f0dfbc;border-radius:8px;color:#855b1b;padding:12px 15px;margin:0 0 15px;font-size:12px}.empty{padding:35px;color:var(--muted);text-align:center}.count{padding:14px 19px;color:var(--muted);font-size:11px}.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#12273c80;z-index:10;padding:20px}.modal.open{display:flex}.dialog{background:#fff;border-radius:13px;max-width:520px;width:100%;padding:25px;max-height:90vh;overflow:auto;box-shadow:0 20px 60px #10253933}.dialog h2{margin:0 0 6px;font-size:21px}.dialog p{font-size:12px;margin-bottom:19px}.fields{display:grid;gap:13px}.fields label{display:grid;gap:6px;font-weight:600;font-size:12px}.fields input,.fields select{border:1px solid #cfd9e5;border-radius:7px;padding:10px;background:white;width:100%}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;right:22px;bottom:22px;background:#172f49;color:white;padding:13px 18px;box-shadow:0 8px 25px #0003;border-radius:8px;z-index:11;display:none}.login{display:none;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(120deg,#142c48,#0066b3);padding:20px}.login .dialog{max-width:420px}.login .primary{width:100%;margin-top:18px}.login h1{margin-top:15px}.mobile{display:none} @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.shell{grid-template-columns:225px minmax(0,1fr)}}@media(max-width:740px){.shell{display:block}.sidebar{position:static;height:auto;padding:15px}.brand{padding:0 0 12px}.nav-label,.sidefoot{display:none}.nav{flex-direction:row;overflow:auto;padding-top:8px}.nav button{white-space:nowrap;padding:9px}.topbar{padding:0 15px;height:62px}.crumb{display:none}.main{padding:20px 15px}.heading,.hero{align-items:flex-start;flex-direction:column}.stats{gap:9px}.stat{padding:12px}.profile{width:100%}.logout{margin-left:auto}.foot{flex-direction:column}.toolbar .primary{margin-left:0}.search input{width:140px}.role{max-width:200px}}@media print{.sidebar,.topbar,.toolbar,.tabs,.foot,.link,.hero button,.demo{display:none!important}.shell{display:block}.main{padding:0}.panel{break-inside:avoid}}
-</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+ .back{border:2px solid #0066b3;color:#0066b3;background:white;font-weight:700;padding:10px 16px;border-radius:7px;margin-bottom:14px}.table-scroll{overflow:auto}.toolbar .primary{margin-left:auto}.fields label{font-size:13px}.fields input,.fields select{font-size:14px}.actions .secondary{border:1px solid #778ba2}.notice strong{font-weight:700}.mode{font-size:12px;font-weight:600;color:#256d6b;margin:8px 0}.error{color:#a32222;font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}.dialog .actions{position:sticky;bottom:0;background:#fff;padding-top:12px}.table-scroll td{vertical-align:top}.login .toggle{margin-top:7px}.rowlinks{display:flex;gap:8px;flex-wrap:wrap}.primary,.secondary,.back{min-height:40px}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3 M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-4"/></symbol><symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v6c4 3 8 3 12 0v-6 M22 9v8"/></symbol><symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8 M10 9l1 1 3-3"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17 M8 16v-4 M13 16V8 M18 16V5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4v18h6 M13 8l4 4-4 4 M8 12h13"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></symbol><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 17v4h16v-4"/></symbol></defs></svg>
-<div class="login" id="login" style="display:flex"><div class="dialog"><div class="eyebrow">TecNM · Campus Cerro Azul</div><h1>SIGA</h1><p><strong>Sistema Integral de Gestión Académica</strong></p><p>Ingresa con tu cuenta para acceder a las funciones autorizadas.</p><form id="loginForm"><div class="fields"><label>Usuario<input id="loginUser" name="username" autocomplete="username" placeholder="Usuario institucional" required></label><label>Contraseña<input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required></label></div><p id="loginError" role="alert" aria-live="polite" hidden style="color:#a32222;margin:14px 0 0;font-size:13px;font-weight:600">Usuario o contraseña incorrectos.</p><button class="primary" type="submit">Iniciar sesión</button></form><p style="margin:16px 0 0;color:#64758a">Prototipo: utiliza únicamente las cuentas de demostración.</p></div></div>
-<div class="shell" id="shell" style="display:none"><aside class="sidebar"><div class="brand"><div class="mark"><svg><use href="#school"/></svg></div><div><b>SIGA</b><small>TecNM · Campus Cerro Azul</small></div></div><div class="nav-label">MENÚ PRINCIPAL</div><nav class="nav" id="nav"></nav><div class="sidefoot">Sistema Integral de Gestión Académica<br>Ingeniería de Software<br>Prototipo de interfaz · v1.0</div></aside><div><header class="topbar"><div class="crumb">Sistema SIGA <svg><use href="#right"/></svg> <b id="crumb">Inicio</b></div><div class="profile"><div class="avatar" id="avatar">RI</div><div><span class="role" id="role"></span><small id="sessionUser">Sesión de demostración</small></div><button class="logout" onclick="logout()" title="Cerrar sesión" aria-label="Cerrar sesión"><svg><use href="#logout"/></svg></button></div></header><main class="main" id="main"></main></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog" id="dialog"></div></div><div class="toast" id="toast" role="status"></div>
+<div class="login" id="login" style="display:flex"><div class="dialog"><div class="eyebrow">TecNM · Campus Cerro Azul</div><h1>SIGA</h1><p><strong>Sistema Integral de Gestión Académica</strong></p><p>Ingresa con tu cuenta para acceder a las funciones autorizadas.</p><form id="loginForm"><div class="fields"><label>Usuario<input id="loginUser" name="username" autocomplete="username" placeholder="Usuario institucional" required></label><label>Contraseña<input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required></label></div><p id="loginError" role="alert" aria-live="polite" hidden style="color:#a32222;margin:14px 0 0;font-size:13px;font-weight:600">Usuario o contraseña incorrectos.</p><button class="primary" type="submit">Iniciar sesión</button></form><p style="margin:16px 0 0;color:#64758a"><span id="modeText">Modo de demostración: no utilices datos personales reales.</span></p></div></div>
+<div class="shell" id="shell" style="display:none"><aside class="sidebar"><div class="brand"><div class="mark"><svg><use href="#school"/></svg></div><div><b>SIGA</b><small>TecNM · Campus Cerro Azul</small></div></div><div class="nav-label">MENÚ PRINCIPAL</div><nav class="nav" id="nav"></nav><div class="sidefoot">Sistema Integral de Gestión Académica<br>Ingeniería de Software<br>SIGA · v2.0</div></aside><div><header class="topbar"><div class="crumb">Sistema SIGA <svg><use href="#right"/></svg> <b id="crumb">Inicio</b></div><div class="profile"><div class="avatar" id="avatar">RI</div><div><span class="role" id="role"></span><small id="sessionUser">Sesión de demostración</small></div><button class="secondary" onclick="logout()" title="Cerrar sesión">← Cerrar sesión</button></div></header><main class="main" id="main"></main></div></div><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog" id="dialog"></div></div><div class="toast" id="toast" role="status"></div>
 <script>
-const $=id=>document.getElementById(id), icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let role=null,page='home',tab=0,session=null;const demoAccounts=Object.freeze({'r.demo':{password:'SIGA-R2026!',role:'R'},'s.demo':{password:'SIGA-S2026!',role:'S'},'d.demo':{password:'SIGA-D2026!',role:'D'}});const roleNames={R:'Representante institucional',S:'Subdirector académico',D:'Directora'};const nav=[['home','Panel principal','home'],['users','Usuarios y roles','shield'],['teachers','Docentes','users'],['groups','Cuerpos académicos','school'],['profiles','Perfiles deseables','award'],['calls','Convocatorias','calendar'],['reports','Consultas y reportes','chart']];
-const config={users:{title:'Usuarios y roles',desc:'Administración de cuentas y asignación de permisos.',rf:'RF-01–03',tabs:[['Cuentas de usuario',['Usuario','Nombre','Rol','Estado'],[['r.demo','Usuario de muestra 01','Representante institucional','Activo'],['s.demo','Usuario de muestra 02','Subdirector académico','Activo'],['d.demo','Usuario de muestra 03','Directora','Activo']], 'Nueva cuenta'],['Roles y permisos',null]]},teachers:{title:'Docentes',desc:'Registro, consulta y actualización de expedientes docentes.',rf:'RF-04–05',tabs:[['Directorio de docentes',['Clave','Nombre','Área académica','Tipo de plaza'],[['DOC-001','Docente de muestra 01','Sistemas y Computación','Tiempo completo'],['DOC-002','Docente de muestra 02','Ciencias Básicas','Tiempo completo'],['DOC-003','Docente de muestra 03','Electromecánica','Tiempo completo'],['DOC-004','Docente de muestra 04','Ciencias Económico-Administrativas','Asignatura']],'Registrar docente']]},groups:{title:'Cuerpos académicos',desc:'Gestiona cuerpos, integrantes, colaboradores y líneas de investigación.',rf:'RF-06–09',tabs:[['Catálogo',['Clave','Nombre','Línea de investigación'],[['CA-01','Tecnologías de la información','Desarrollo de software'],['CA-02','Innovación tecnológica','Automatización']],'Nuevo cuerpo'],['Integrantes oficiales',['Cuerpo académico','Docente','Función'],[['CA-01','DOC-001','Integrante'],['CA-01','DOC-002','Integrante'],['CA-01','DOC-003','Integrante']],'Agregar integrante'],['Colaboradores',['Cuerpo académico','Docente','Colaboración'],[['CA-02','DOC-004','Apoyo académico']],'Agregar colaborador'],['Líneas de investigación',['Clave','Nombre','Descripción','Especialidad'],[['LI-01','Desarrollo de software','Sistemas web','Computación'],['LI-02','Automatización','Control de procesos','Ingeniería']],'Nueva línea'],['Nombramientos (propuesta)',['Cuerpo académico','Inicio','Fin','Documento PDF'],[['CA-01','2025-01-01','2027-12-31','Ejemplo.pdf']],'Registrar nombramiento','propuesta']]},profiles:{title:'Perfiles deseables',desc:'Nombramientos, historial y estado de vigencia de los docentes.',rf:'RF-10–12',tabs:[['Nombramientos',['Docente','Inicio','Fin','Documento PDF'],[['DOC-001','2023-12-15','2026-12-15','Ejemplo.pdf'],['DOC-002','2024-01-10','2027-01-10','Ejemplo.pdf'],['DOC-003','2023-11-30','2026-11-30','Ejemplo.pdf']],'Registrar nombramiento'],['Historial y estado',null]]},calls:{title:'Convocatorias',desc:'Consulta y registro de convocatorias y sus participaciones.',rf:'RF-13–14',tabs:[['Catálogo de convocatorias',['Clave','Nombre','Fecha de apertura','Fecha de cierre','Estado'],[['CON-01','Reconocimiento al perfil deseable','2026-11-01','2026-12-15','Abierta'],['CON-02','Fortalecimiento de cuerpos académicos','2026-10-01','2026-11-15','Cerrada']],'Nueva convocatoria'],['Participación de docentes',['Convocatoria','Docente','Fecha','Resultado'],[['CON-01','DOC-001','2026-11-10','Pendiente']],'Registrar participación'],['Participación de cuerpos (propuesta)',['Convocatoria','Cuerpo académico','Fecha','Resultado'],[['CON-02','CA-01','2026-11-01','Pendiente']],'Registrar participación','propuesta']]},reports:{title:'Consultas y reportes',desc:'Información filtrada por periodo y exportación de reportes académicos.',rf:'RF-15–17',tabs:[['Próximos vencimientos',null],['Perfiles vigentes',null],['Reportes de docentes',null],['Reportes de cuerpos',null]]}};
-const allowed=p=>!!session&&(p!=='users'||role==='S');const canEdit=()=>!session?false:page==='users'?role==='S':page==='groups'?role!=='D':page==='calls'?tab===0?role!=='D':role==='R':['teachers','profiles'].includes(page)?role==='R':false;
-function go(p,t=0){if(!allowed(p))return;page=p;tab=t;render();window.scrollTo({top:0,behavior:'instant'})}function changeRole(v){if(!session||v!==session.role)return;role=v;$('role').textContent=roleNames[v];$('avatar').textContent={R:'RI',S:'SA',D:'DI'}[v];$('sessionUser').textContent=session.username+' · Demostración';if(!allowed(page)){page='home';tab=0}render()}
-function logout(){session=null;role=null;page='home';tab=0;closeModal();$('main').innerHTML='';$('nav').innerHTML='';$('shell').style.display='none';$('login').style.display='flex';$('loginForm').reset();$('loginError').hidden=true;$('loginUser').focus()}
-$('loginForm').onsubmit=e=>{e.preventDefault();const username=$('loginUser').value.trim().toLowerCase(),password=$('loginPassword').value;const account=Object.prototype.hasOwnProperty.call(demoAccounts,username)?demoAccounts[username]:null;if(!account||password!==account.password){$('loginError').hidden=false;$('loginPassword').value='';$('loginPassword').focus();return}session={username,role:account.role};$('loginError').hidden=true;$('loginForm').reset();$('login').style.display='none';$('shell').style.display='';page='home';tab=0;changeRole(session.role)};
+const SERVER=false, schema={
+  "departamentos": {
+    "title": "Departamentos",
+    "table": "departamento",
+    "pk": [
+      "id_departamento"
+    ],
+    "fields": [
+      {
+        "key": "nombre_departamento",
+        "label": "Departamento",
+        "type": "text",
+        "extra": 40,
+        "required": true
+      }
+    ],
+    "permission": "docentes",
+    "label": [
+      "nombre_departamento"
+    ],
+    "auto": true
+  },
+  "docentes": {
+    "title": "Directorio de docentes",
+    "table": "docente",
+    "pk": [
+      "Num_tarjeta"
+    ],
+    "fields": [
+      {
+        "key": "Num_tarjeta",
+        "label": "Número de tarjeta",
+        "type": "number",
+        "extra": 2147483647,
+        "required": true
+      },
+      {
+        "key": "nombre",
+        "label": "Nombre",
+        "type": "text",
+        "extra": 30,
+        "required": true
+      },
+      {
+        "key": "apellido_paterno",
+        "label": "Apellido paterno",
+        "type": "text",
+        "extra": 30,
+        "required": true
+      },
+      {
+        "key": "apellido_materno",
+        "label": "Apellido materno",
+        "type": "text",
+        "extra": 30,
+        "required": true
+      },
+      {
+        "key": "correo_institucional",
+        "label": "Correo institucional",
+        "type": "email",
+        "extra": 40,
+        "required": true
+      },
+      {
+        "key": "id_departamento",
+        "label": "Departamento",
+        "type": "ref",
+        "extra": "departamentos",
+        "required": true
+      }
+    ],
+    "permission": "docentes",
+    "label": [
+      "Num_tarjeta",
+      "nombre",
+      "apellido_paterno",
+      "apellido_materno"
+    ],
+    "auto": false
+  },
+  "estados_cuerpo": {
+    "title": "Estados de cuerpo",
+    "table": "estado_cuerpo",
+    "pk": [
+      "id_estado_cuerpo"
+    ],
+    "fields": [
+      {
+        "key": "nombre_estado_cuerpo",
+        "label": "Estado",
+        "type": "text",
+        "extra": 20,
+        "required": true
+      }
+    ],
+    "permission": null,
+    "label": [
+      "nombre_estado_cuerpo"
+    ],
+    "auto": true
+  },
+  "cuerpos": {
+    "title": "Catálogo de cuerpos",
+    "table": "cuerpo_academico",
+    "pk": [
+      "id_cuerpo"
+    ],
+    "fields": [
+      {
+        "key": "clave_cuerpo",
+        "label": "Clave institucional",
+        "type": "text",
+        "extra": 30,
+        "required": true
+      },
+      {
+        "key": "nombre_cuerpo",
+        "label": "Nombre",
+        "type": "text",
+        "extra": 40,
+        "required": true
+      },
+      {
+        "key": "descripcion",
+        "label": "Descripción",
+        "type": "text",
+        "extra": 150,
+        "required": true
+      },
+      {
+        "key": "fecha_registro",
+        "label": "Fecha de registro",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "id_estado_cuerpo",
+        "label": "Estado",
+        "type": "ref",
+        "extra": "estados_cuerpo",
+        "required": true
+      }
+    ],
+    "permission": "cuerpos",
+    "label": [
+      "clave_cuerpo",
+      "nombre_cuerpo"
+    ],
+    "auto": true
+  },
+  "integrantes": {
+    "title": "Integrantes oficiales",
+    "table": "integrantes_cuerpo_academico",
+    "pk": [
+      "num_tarjeta",
+      "id_cuerpo"
+    ],
+    "fields": [
+      {
+        "key": "num_tarjeta",
+        "label": "Docente",
+        "type": "ref",
+        "extra": "docentes",
+        "required": true
+      },
+      {
+        "key": "id_cuerpo",
+        "label": "Cuerpo académico",
+        "type": "ref",
+        "extra": "cuerpos",
+        "required": true
+      },
+      {
+        "key": "fecha_ingreso",
+        "label": "Fecha de ingreso",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "funcion",
+        "label": "Función",
+        "type": "enum",
+        "extra": [
+          "líder",
+          "integrante"
+        ],
+        "required": true
+      }
+    ],
+    "permission": "cuerpos",
+    "label": [
+      "num_tarjeta",
+      "id_cuerpo"
+    ],
+    "auto": false
+  },
+  "colaboradores": {
+    "title": "Colaboradores",
+    "table": "colaborador_cuerpo_academico",
+    "pk": [
+      "num_tarjeta",
+      "id_cuerpo"
+    ],
+    "fields": [
+      {
+        "key": "num_tarjeta",
+        "label": "Docente",
+        "type": "ref",
+        "extra": "docentes",
+        "required": true
+      },
+      {
+        "key": "id_cuerpo",
+        "label": "Cuerpo académico",
+        "type": "ref",
+        "extra": "cuerpos",
+        "required": true
+      },
+      {
+        "key": "fecha_inicio",
+        "label": "Fecha de inicio",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      }
+    ],
+    "permission": "cuerpos",
+    "label": [
+      "num_tarjeta",
+      "id_cuerpo"
+    ],
+    "auto": false
+  },
+  "especialidades": {
+    "title": "Especialidades y programas",
+    "table": "especialidad_programa",
+    "pk": [
+      "id_especialidad"
+    ],
+    "fields": [
+      {
+        "key": "nombre_especialidad",
+        "label": "Especialidad",
+        "type": "text",
+        "extra": 80,
+        "required": true
+      },
+      {
+        "key": "descripcion",
+        "label": "Descripción",
+        "type": "text",
+        "extra": 150,
+        "required": false
+      }
+    ],
+    "permission": "cuerpos",
+    "label": [
+      "nombre_especialidad"
+    ],
+    "auto": true
+  },
+  "lineas": {
+    "title": "Líneas de investigación",
+    "table": "linea_investigacion",
+    "pk": [
+      "id_linea"
+    ],
+    "fields": [
+      {
+        "key": "nombre_linea",
+        "label": "Nombre",
+        "type": "text",
+        "extra": 30,
+        "required": true
+      },
+      {
+        "key": "descripcion",
+        "label": "Descripción",
+        "type": "text",
+        "extra": 150,
+        "required": true
+      },
+      {
+        "key": "id_especialidad",
+        "label": "Especialidad",
+        "type": "ref",
+        "extra": "especialidades",
+        "required": true
+      },
+      {
+        "key": "estado_linea",
+        "label": "Estado",
+        "type": "enum",
+        "extra": [
+          "activa",
+          "inactiva",
+          "pendiente",
+          "suspendida"
+        ],
+        "required": true
+      },
+      {
+        "key": "id_cuerpo",
+        "label": "Cuerpo académico",
+        "type": "ref",
+        "extra": "cuerpos",
+        "required": false
+      }
+    ],
+    "permission": "cuerpos",
+    "label": [
+      "nombre_linea"
+    ],
+    "auto": true
+  },
+  "nombramientos_cuerpo": {
+    "title": "Nombramientos de cuerpos",
+    "table": "nombramiento_cuerpo_academico",
+    "pk": [
+      "id_nombramiento_cuerpo"
+    ],
+    "fields": [
+      {
+        "key": "id_cuerpo",
+        "label": "Cuerpo académico",
+        "type": "ref",
+        "extra": "cuerpos",
+        "required": true
+      },
+      {
+        "key": "fecha_inicio",
+        "label": "Inicio",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "fecha_fin",
+        "label": "Vencimiento",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "ruta_documento",
+        "label": "Referencia del PDF",
+        "type": "text",
+        "extra": 2048,
+        "required": true
+      }
+    ],
+    "permission": "cuerpos",
+    "label": [
+      "id_nombramiento_cuerpo"
+    ],
+    "auto": true
+  },
+  "estados_perfil": {
+    "title": "Estados del perfil",
+    "table": "estado_perfil",
+    "pk": [
+      "id_estado_perfil"
+    ],
+    "fields": [
+      {
+        "key": "nombre_estado_perfil",
+        "label": "Estado",
+        "type": "text",
+        "extra": 10,
+        "required": true
+      }
+    ],
+    "permission": null,
+    "label": [
+      "nombre_estado_perfil"
+    ],
+    "auto": true
+  },
+  "perfiles": {
+    "title": "Registro de perfiles",
+    "table": "perfil_deseable",
+    "pk": [
+      "id_perfil_deseable"
+    ],
+    "fields": [
+      {
+        "key": "num_tarjeta",
+        "label": "Docente",
+        "type": "ref",
+        "extra": "docentes",
+        "required": true
+      },
+      {
+        "key": "fecha_registro",
+        "label": "Fecha de registro",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "id_estado_perfil",
+        "label": "Estado administrativo",
+        "type": "ref",
+        "extra": "estados_perfil",
+        "required": true
+      }
+    ],
+    "permission": "perfiles",
+    "label": [
+      "num_tarjeta"
+    ],
+    "auto": true
+  },
+  "nombramientos": {
+    "title": "Nombramientos e historial",
+    "table": "nombramiento_perfil_deseable",
+    "pk": [
+      "id_nombramiento_perfil"
+    ],
+    "fields": [
+      {
+        "key": "id_perfil_deseable",
+        "label": "Perfil del docente",
+        "type": "ref",
+        "extra": "perfiles",
+        "required": true
+      },
+      {
+        "key": "fecha_inicio",
+        "label": "Inicio",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "fecha_vencimiento",
+        "label": "Vencimiento",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "ruta_documento",
+        "label": "Referencia del PDF",
+        "type": "text",
+        "extra": 2048,
+        "required": true
+      }
+    ],
+    "permission": "perfiles",
+    "label": [
+      "id_nombramiento_perfil"
+    ],
+    "auto": true
+  },
+  "tipos": {
+    "title": "Tipos de convocatoria",
+    "table": "tipo_convocatoria",
+    "pk": [
+      "id_tipo_convocatoria"
+    ],
+    "fields": [
+      {
+        "key": "nombre_tipo",
+        "label": "Tipo",
+        "type": "text",
+        "extra": 80,
+        "required": true
+      },
+      {
+        "key": "descripcion",
+        "label": "Descripción",
+        "type": "text",
+        "extra": 150,
+        "required": true
+      }
+    ],
+    "permission": "convocatorias",
+    "label": [
+      "nombre_tipo"
+    ],
+    "auto": true
+  },
+  "convocatorias": {
+    "title": "Catálogo de convocatorias",
+    "table": "convocatoria",
+    "pk": [
+      "id_convocatoria"
+    ],
+    "fields": [
+      {
+        "key": "nombre_convocatoria",
+        "label": "Nombre",
+        "type": "text",
+        "extra": 30,
+        "required": true
+      },
+      {
+        "key": "id_tipo_convocatoria",
+        "label": "Tipo",
+        "type": "ref",
+        "extra": "tipos",
+        "required": true
+      },
+      {
+        "key": "descripcion",
+        "label": "Descripción",
+        "type": "text",
+        "extra": 150,
+        "required": true
+      },
+      {
+        "key": "fecha_inicio",
+        "label": "Apertura",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "fecha_cierre",
+        "label": "Cierre",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "estado_convocatoria",
+        "label": "Estado",
+        "type": "bool",
+        "extra": 0,
+        "required": true
+      }
+    ],
+    "permission": "convocatorias",
+    "label": [
+      "nombre_convocatoria"
+    ],
+    "auto": true
+  },
+  "estados_participacion": {
+    "title": "Estados de participación",
+    "table": "estado_participacion",
+    "pk": [
+      "id_estado_participacion"
+    ],
+    "fields": [
+      {
+        "key": "nombre_estado_participacion",
+        "label": "Estado",
+        "type": "text",
+        "extra": 15,
+        "required": true
+      }
+    ],
+    "permission": null,
+    "label": [
+      "nombre_estado_participacion"
+    ],
+    "auto": true
+  },
+  "participaciones": {
+    "title": "Participación de docentes",
+    "table": "participacion_convocatoria",
+    "pk": [
+      "id_participacion"
+    ],
+    "fields": [
+      {
+        "key": "num_tarjeta",
+        "label": "Docente",
+        "type": "ref",
+        "extra": "docentes",
+        "required": true
+      },
+      {
+        "key": "id_convocatoria",
+        "label": "Convocatoria",
+        "type": "ref",
+        "extra": "convocatorias",
+        "required": true
+      },
+      {
+        "key": "fecha_registro",
+        "label": "Fecha de registro",
+        "type": "date",
+        "extra": 0,
+        "required": true
+      },
+      {
+        "key": "id_estado_participacion",
+        "label": "Estado",
+        "type": "ref",
+        "extra": "estados_participacion",
+        "required": true
+      },
+      {
+        "key": "observaciones",
+        "label": "Observaciones",
+        "type": "text",
+        "extra": 150,
+        "required": false
+      },
+      {
+        "key": "resultado",
+        "label": "Resultado",
+        "type": "text",
+        "extra": 80,
+        "required": false
+      }
+    ],
+    "permission": "participaciones",
+    "label": [
+      "id_participacion"
+    ],
+    "auto": true
+  },
+  "roles": {
+    "title": "Roles",
+    "table": "rol",
+    "pk": [
+      "Id_rol"
+    ],
+    "fields": [
+      {
+        "key": "nombre_rol",
+        "label": "Rol",
+        "type": "text",
+        "extra": 40,
+        "required": true
+      },
+      {
+        "key": "descripcion",
+        "label": "Descripción",
+        "type": "text",
+        "extra": 150,
+        "required": true
+      },
+      {
+        "key": "estado_rol",
+        "label": "Estado",
+        "type": "bool",
+        "extra": 0,
+        "required": true
+      }
+    ],
+    "permission": null,
+    "label": [
+      "nombre_rol"
+    ],
+    "auto": true
+  },
+  "usuarios": {
+    "title": "Cuentas de usuario",
+    "table": "usuarios",
+    "pk": [
+      "Id_usuario"
+    ],
+    "fields": [
+      {
+        "key": "nombre_usuario",
+        "label": "Usuario",
+        "type": "text",
+        "extra": 15,
+        "required": true
+      },
+      {
+        "key": "correo",
+        "label": "Correo",
+        "type": "email",
+        "extra": 40,
+        "required": true
+      },
+      {
+        "key": "id_rol",
+        "label": "Rol",
+        "type": "ref",
+        "extra": "roles",
+        "required": true
+      },
+      {
+        "key": "estado_usuario",
+        "label": "Estado",
+        "type": "bool",
+        "extra": 0,
+        "required": true
+      }
+    ],
+    "permission": "usuarios",
+    "label": [
+      "nombre_usuario"
+    ],
+    "auto": true
+  }
+}, seed={"departamentos": [{"id_departamento": 1, "nombre_departamento": "Sistemas y Computación"}, {"id_departamento": 2, "nombre_departamento": "Ciencias Básicas"}, {"id_departamento": 3, "nombre_departamento": "Ingeniería Industrial"}, {"id_departamento": 4, "nombre_departamento": "Ciencias Económico-Administrativas"}], "docentes": [], "estados_cuerpo": [{"id_estado_cuerpo": 1, "nombre_estado_cuerpo": "Activo"}, {"id_estado_cuerpo": 2, "nombre_estado_cuerpo": "En Proceso"}, {"id_estado_cuerpo": 3, "nombre_estado_cuerpo": "Inactivo"}], "cuerpos": [], "integrantes": [], "colaboradores": [], "especialidades": [], "lineas": [], "nombramientos_cuerpo": [], "estados_perfil": [{"id_estado_perfil": 1, "nombre_estado_perfil": "activo"}, {"id_estado_perfil": 2, "nombre_estado_perfil": "inactivo"}, {"id_estado_perfil": 3, "nombre_estado_perfil": "en proceso"}], "perfiles": [], "nombramientos": [], "tipos": [], "convocatorias": [], "estados_participacion": [{"id_estado_participacion": 1, "nombre_estado_participacion": "En registro"}, {"id_estado_participacion": 2, "nombre_estado_participacion": "En evaluación"}, {"id_estado_participacion": 3, "nombre_estado_participacion": "Rechazado"}], "participaciones": [], "roles": [{"Id_rol": 1, "nombre_rol": "Representante institucional", "descripcion": "Rol de demostración", "estado_rol": 1}, {"Id_rol": 2, "nombre_rol": "Subdirector académico", "descripcion": "Rol de demostración", "estado_rol": 1}, {"Id_rol": 3, "nombre_rol": "Directora", "descripcion": "Rol de demostración", "estado_rol": 1}], "usuarios": [{"Id_usuario": 1, "nombre_usuario": "r.demo", "correo": "r.demo@example.invalid", "id_rol": 1, "estado_usuario": 1}, {"Id_usuario": 2, "nombre_usuario": "s.demo", "correo": "s.demo@example.invalid", "id_rol": 2, "estado_usuario": 1}, {"Id_usuario": 3, "nombre_usuario": "d.demo", "correo": "d.demo@example.invalid", "id_rol": 3, "estado_usuario": 1}]};
+const $=id=>document.getElementById(id), icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`, esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='siga.v2.registros', roleNames={R:'Representante institucional',S:'Subdirector académico',D:'Directora'}, perms={R:['leer','docentes','cuerpos','perfiles','convocatorias','participaciones'],S:['leer','cuerpos','convocatorias','usuarios'],D:['leer']};
+const demoAccounts={'r.demo':['SIGA-R2026!','R'],'s.demo':['SIGA-S2026!','S'],'d.demo':['SIGA-D2026!','D']};
+const nav=[['home','Panel principal','home'],['users','Usuarios y roles','shield'],['teachers','Docentes','users'],['groups','Cuerpos académicos','school'],['profiles','Perfiles deseables','award'],['calls','Convocatorias','calendar'],['reports','Consultas y reportes','chart']];
+const tabs={users:['usuarios','roles','permisos'],teachers:['docentes','departamentos'],groups:['cuerpos','integrantes','colaboradores','lineas','especialidades','nombramientos_cuerpo'],profiles:['perfiles','nombramientos'],calls:['convocatorias','participaciones','tipos'],reports:['vencimientos','vigentes','docentes','cuerpos','participaciones']};
+const title=k=>({permisos:'Matriz de permisos',vencimientos:'Próximos vencimientos',vigentes:'Perfiles vigentes'}[k]||schema[k].title);let page='home',tab=0,session=null,db=structuredClone(seed),history=[],timer,csrf='',lastError='',editing=false;
+const now=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function readLocal(){const raw=localStorage.getItem(KEY);if(raw){const obj=JSON.parse(raw);for(const k of Object.keys(schema)){if(!Array.isArray(obj[k]))throw Error('Almacenamiento de SIGA incompatible.');}return obj}return structuredClone(seed)}
+async function api(action,body){const response=await fetch('api.php?action='+encodeURIComponent(action),{method:body?'POST':'GET',credentials:'same-origin',headers:body?{'Content-Type':'application/json','X-CSRF-Token':csrf}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});let result;try{result=await response.json()}catch{throw Error('No se pudo acceder al servidor SIGA.')}if(!response.ok||!result.ok){if(response.status===401&&session){showLogin();}throw Error(result.error||'Error de conexión')}return result}
+async function refresh(){db=SERVER?(await api('data')).data:readLocal();}
+const has=p=>session?.permissions.includes(p), allowed=p=>!!session&&(p!=='users'||has('usuarios'));
+const canEdit=k=>page!=='reports'&&!!schema[k]?.permission&&has(schema[k].permission)&&!(k==='usuarios'&&!SERVER);
+function notify(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',3600)}
+function showLogin(){session=null;csrf='';page='home';tab=0;history=[];closeModal();$('main').innerHTML='';$('nav').innerHTML='';$('shell').style.display='none';$('login').style.display='flex';$('loginForm').reset();$('loginError').hidden=true;}
+$('modeText').textContent=SERVER?'Conexión al servidor SIGA · utiliza tu cuenta institucional.':'Demostración local · no introduzcas datos personales reales.';
+$('loginPassword').parentElement.insertAdjacentHTML('afterend','<label style="display:flex;align-items:center;gap:8px;font-weight:normal"><input type="checkbox" style="width:auto" id="showPassword"> Mostrar contraseña</label>');$('showPassword').onchange=e=>$('loginPassword').type=e.target.checked?'text':'password';
+$('loginForm').onsubmit=async e=>{e.preventDefault();let b=e.target.querySelector('button[type=submit]');b.disabled=true;try{const username=$('loginUser').value.trim().toLowerCase(),password=$('loginPassword').value;if(SERVER){const r=await api('login',{username,password});session=r.user;csrf=r.csrf;}else{const a=Object.hasOwn(demoAccounts,username)?demoAccounts[username]:null;if(!a||a[0]!==password)throw Error('Usuario o contraseña incorrectos.');session={username,role:a[1],permissions:perms[a[1]],roleName:roleNames[a[1]]}}await refresh();$('loginError').hidden=true;$('loginForm').reset();$('loginPassword').type='password';$('login').style.display='none';$('shell').style.display='';$('role').textContent=session.roleName;$('avatar').textContent=session.roleName.slice(0,2).toUpperCase();$('sessionUser').textContent=session.username+' · '+(SERVER?'Servidor':'Demostración');page='home';tab=0;render();}catch(err){session=null;$('loginError').textContent=err.message;$('loginError').hidden=false;}finally{b.disabled=false}};
 $('loginForm').addEventListener('input',()=>{$('loginError').hidden=true});
-const status=(s)=>`<span class="pill ${/pendiente|próximo/i.test(s)?'warn':/vencido|cerrada|inactivo/i.test(s)?'red':''}">${esc(s)}</span>`;
-const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('es-MX',{day:'2-digit',month:'short',year:'numeric'});const today='2026-11-24';function state(r){return today<r[1]?'Pendiente de iniciar':today>r[2]?'Vencido':'Vigente'}function age(start){if(start>today)return '0 años, 0 meses, 0 días';let a=new Date(start+'T12:00:00'),b=new Date(today+'T12:00:00'),y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return `${y} años, ${m} meses, ${d} días`}
-function render(){ $('nav').innerHTML=nav.filter(n=>allowed(n[0])).map(n=>`<button class="${page===n[0]?'active':''}" onclick="go('${n[0]}')">${icon(n[2])}${n[1]}</button>`).join('');$('crumb').textContent=nav.find(n=>n[0]===page)[1];$('main').innerHTML=(page==='home'?dashboard():modulePage())+`<footer class="foot"><span>© 2026 · TecNM Campus Cerro Azul · SIGA — Sistema Integral de Gestión Académica</span><span>Maqueta académica · datos ficticios</span></footer>`;if($('search'))$('search').oninput=filter; if($('period'))$('period').onchange=renderTable; }
-function dashboard(){let p=config.profiles.tabs[0][2],up=p.filter(r=>r[2]>=today).sort((a,b)=>a[2].localeCompare(b[2])).slice(0,3);let stats=[['Docentes registrados',config.teachers.tabs[0][2].length,'users',''],['Cuerpos académicos',config.groups.tabs[0][2].length,'school','teal'],['Perfiles vigentes',p.filter(r=>state(r)==='Vigente').length,'award','purple'],['Convocatorias abiertas',config.calls.tabs[0][2].filter(r=>r[4]==='Abierta').length,'calendar','amber']];let q=role==='R'?[['teachers','users','Registrar docente','Nuevo expediente',0],['profiles','award','Registrar nombramiento','Perfil deseable y documento',0],['calls','calendar','Registrar participación','Seguimiento de convocatoria',1]]:role==='S'?[['users','shield','Administrar usuarios','Cuentas y permisos',0],['groups','school','Gestionar cuerpos','Integrantes y líneas',0],['calls','calendar','Consultar convocatorias','Catálogo de convocatorias',0]]:[['teachers','users','Consultar docentes','Expedientes académicos',0],['profiles','award','Consultar perfiles','Historial de nombramientos',1],['reports','chart','Generar reportes','Consultas institucionales',0]];return `<div class="eyebrow">Gestión académica institucional</div><div class="heading"><div><h1>Panel principal</h1><p>Bienvenido al Sistema Integral de Gestión Académica (SIGA).</p></div><div class="demo">${icon('file')} Vista de demostración · 24 nov 2026</div></div><section class="hero"><div><h2>Resumen institucional</h2><p>Administra la información académica y da seguimiento a los nombramientos y convocatorias.</p></div><button onclick="go('reports')">Ver reportes ${icon('right')}</button></section><div class="stats">${stats.map(s=>`<div class="stat"><div><span>${s[0]}</span><strong>${String(s[1]).padStart(2,'0')}</strong><small>Registros de ejemplo</small></div><div class="sym ${s[3]}">${icon(s[2])}</div></div>`).join('')}</div><div class="columns"><section class="panel"><div class="panelhead"><div><h2>Próximos vencimientos</h2><p>Nombramientos de perfil deseable</p></div><button class="link" onclick="go('reports')">Ver todos →</button></div><div class="tablewrap"><table><thead><tr><th>Docente</th><th>Vencimiento</th><th>Estado</th></tr></thead><tbody>${up.map(r=>`<tr><td><b>${esc(config.teachers.tabs[0][2].find(x=>x[0]===r[0])?.[1]||r[0])}</b><small>${esc(r[0])}</small></td><td>${fmt(r[2])}</td><td>${status(state(r))}</td></tr>`).join('')}</tbody></table></div><div class="count">Consulta ordenada por fecha de finalización · RF-15</div></section><section class="panel"><div class="panelhead"><div><h2>Accesos rápidos</h2><p>Funciones disponibles para tu rol</p></div></div><div class="quick">${q.map(a=>`<button onclick="go('${a[0]}',${a[4]})"> <span class="qicon">${icon(a[1])}</span><span><b>${a[2]}</b><small>${a[3]}</small></span>${icon('right')}</button>`).join('')}</div></section></div>`}
-function getData(){let c=config[page].tabs[tab];if(c[1])return [c[1],c[2]];let p=config.profiles.tabs[0][2];if(page==='profiles')return [['Docente','Inicio','Fin','Estado','Tiempo transcurrido'],p.map(r=>[r[0],r[1],r[2],state(r),age(r[1])])];if(page==='reports'){if(tab===2)return config.teachers.tabs[0].slice(1,3);if(tab===3)return config.groups.tabs[0].slice(1,3);let rows=tab===0?p.filter(r=>r[2]>=today).sort((a,b)=>a[2].localeCompare(b[2])):p.filter(r=>state(r)==='Vigente'&&config.teachers.tabs[0][2].find(t=>t[0]===r[0])?.[3]==='Tiempo completo');if(tab===0&&$('period')?.value){let end=new Date(today+'T12:00:00');end.setDate(end.getDate()+Number($('period').value));rows=rows.filter(r=>new Date(r[2]+'T12:00:00')<=end)}return [['Docente','Inicio','Vencimiento','Estado'],rows.map(r=>[r[0],r[1],r[2],state(r)])]}return [[],[]]}
-const matrix=[['Consultar información académica','Sí','Sí','Sí'],['Registrar y actualizar docentes','Sí','—','—'],['Gestionar líneas y cuerpos académicos','Sí','Sí','—'],['Registrar nombramientos y perfiles','Sí','—','—'],['Consultar vigencias e historiales','Sí','Sí','Sí'],['Administrar convocatorias','Sí','Sí','—'],['Registrar participaciones','Sí','—','—'],['Generar y exportar reportes','Sí','Sí','Sí'],['Administrar usuarios y permisos','—','Sí','—']];
-function modulePage(){let c=config[page],t=c.tabs[tab],matrixView=page==='users'&&tab===1;return `<div class="eyebrow">${esc(c.rf)} · Módulo funcional</div><div class="heading"><div><h1>${c.title}</h1><p>${c.desc}</p></div><div class="demo">Vista de ${esc(roleNames[role])}</div></div><div class="tabs">${c.tabs.map((x,i)=>`<button class="${i===tab?'active':''}" onclick="go('${page}',${i})">${x[0]}</button>`).join('')}</div>${t[4]==='propuesta'?'<div class="notice">Funcionalidad propuesta, pendiente de validación institucional.</div>':''}${page==='groups'&&tab===1?'<div class="notice">Regla de negocio: confirmar integración únicamente con un mínimo de tres integrantes oficiales.</div>':''}${matrixView?`<div class="notice">Matriz de permisos propuesta, pendiente de validación institucional. Para cambiar el rol de una cuenta, edítala en el catálogo.</div><section class="panel"><div class="panelhead"><h2>Permisos por rol</h2></div><div class="tablewrap">${table(['Funcionalidad','Representante','Subdirector','Directora'],matrix,false)}</div></section>`:`<section class="panel"><div class="panelhead"><div><h2>${t[0]}</h2><p>${canEdit()?'Consulta y gestión de registros':'Consulta de registros'} · Datos ficticios</p></div></div><div class="toolbar"><label class="search">${icon('search')}<input id="search" placeholder="Buscar registros…" aria-label="Buscar registros"></label>${page==='reports'&&tab===0?'<select class="secondary" id="period"><option value="">Todos los próximos</option><option value="30">Próximos 30 días</option><option value="90">Próximos 90 días</option></select>':''}${page==='reports'?`<button class="secondary" onclick="exportCsv()">${icon('download')} CSV de muestra</button><button class="secondary" onclick="print()">${icon('file')} Imprimir / PDF</button>`:''}${canEdit()&&t[3]?`<button class="primary" onclick="edit(-1)">${icon('plus')}${t[3]}</button>`:''}</div><div id="tableArea" class="tablewrap">${table(...getData(),!!t[1]&&canEdit())}</div><div class="count" id="count">${getData()[1].length} registros de ejemplo</div></section>${page==='reports'?'<p style="font-size:12px;margin-top:12px">En el sistema final se generarán reportes PDF y Excel (.xlsx). La maqueta permite imprimir a PDF y exportar una muestra CSV.</p>':''}`}`}
-function table(cols,rows,editable){return `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}${editable?'<th>Acciones</th>':''}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr>${r.map((v,j)=>`<td>${['Estado','Resultado'].includes(cols[j])?status(v):esc(v)}</td>`).join('')}${editable?`<td><button class="link" onclick="edit(${i})">Editar</button></td>`:''}</tr>`).join(''):`<tr><td colspan="${cols.length+1}" class="empty">No hay registros para mostrar.</td></tr>`}</tbody></table>`}
-function renderTable(){let [c,r]=getData();$('tableArea').innerHTML=table(c,r,!!config[page].tabs[tab][1]&&canEdit());filter()}function filter(){let term=$('search').value.toLowerCase(),count=0;document.querySelectorAll('#tableArea tbody tr').forEach(tr=>{let visible=tr.textContent.toLowerCase().includes(term);tr.style.display=visible?'':'none';if(visible&&!tr.querySelector('.empty'))count++});$('count').textContent=count+' registros de ejemplo'}
-function edit(i){if(!canEdit())return;let t=config[page].tabs[tab],cols=t[1],rows=t[2],r=rows[i]||[];let html=cols.map((c,j)=>{let val=r[j]||'',kind=/fecha|inicio|fin/i.test(c)?'date':'text';if(c==='Rol')return `<label>${c}<select name="f${j}">${Object.values(roleNames).map(v=>`<option ${v===val?'selected':''}>${v}</option>`).join('')}</select></label>`;if(c==='Documento PDF')return `<label>${c} (nombre de archivo de ejemplo)<input name="f${j}" value="${esc(val)}" placeholder="Ejemplo.pdf" required></label>`;return `<label>${c}<input name="f${j}" type="${kind}" value="${esc(val)}" required></label>`}).join('');$('dialog').innerHTML=`<h2 id="dialogTitle">${i<0?t[3]:'Editar registro'}</h2><p>Formulario de maquetado. Los cambios son temporales y no se guardan en una base de datos.</p><form id="editForm"><div class="fields">${html}</div><div class="actions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button class="primary">Guardar muestra</button></div></form>`;$('modal').classList.add('open');$('editForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),values=cols.map((_,j)=>String(f.get('f'+j)).trim());if(page==='profiles'&&tab===0&&values[2]<values[1]){notify('La fecha de fin no puede ser anterior al inicio.');return}if(i<0)rows.push(values);else rows[i]=values;closeModal();render();notify('Registro de ejemplo actualizado.')}}
-function closeModal(){$('modal').classList.remove('open')}$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});let timer;function notify(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',3500)}
-function exportCsv(){if(!session)return;let [c,r]=getData(),term=$('search').value.toLowerCase();let csv=[c,...r.filter(row=>row.join(' ').toLowerCase().includes(term))].map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='SIGA_reporte_muestra.csv';a.click();URL.revokeObjectURL(url)}logout();
+async function logout(){try{if(SERVER)await api('logout',{});showLogin()}catch(e){notify(e.message)}}
+async function go(p,t=0,record=true){if(!allowed(p))return;if(record&&(p!==page||t!==tab))history.push([page,tab]);page=p;tab=t;try{await refresh();lastError=''}catch(e){lastError=e.message}if(session)render();window.scrollTo(0,0)}
+function back(){const x=history.pop()||['home',0];go(x[0],x[1],false)}
+function refLabel(k,id){const m=schema[k],r=db[k].find(x=>String(x[m.pk[0]])===String(id));if(!r)return id==null?'Sin asignar':`#${id}`;if(k==='perfiles')return `#${r.id_perfil_deseable} · ${refLabel('docentes',r.num_tarjeta)}`;return m.label.map(f=>r[f]).filter(v=>v!=null).join(' · ')}
+function display(f,v){if(f.type==='ref')return refLabel(f.extra,v);if(f.type==='bool')return Number(v)?'Activo':'Inactivo';return v??'—'}
+function vigencia(r){let end=r.fecha_vencimiento||r.fecha_fin;return now()<r.fecha_inicio?'Pendiente de iniciar':now()>end?'Vencido':'Vigente'}
+function days(a,b){return Math.max(0,Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000))}
+function duration(a,b){if(b<a)return '0 días';let x=new Date(a+'T00:00:00Z'), y=new Date(b+'T00:00:00Z');let months=(y.getUTCFullYear()-x.getUTCFullYear())*12+y.getUTCMonth()-x.getUTCMonth();function shifted(n){let z=new Date(Date.UTC(x.getUTCFullYear(),x.getUTCMonth()+n,1));z.setUTCDate(Math.min(x.getUTCDate(),new Date(Date.UTC(z.getUTCFullYear(),z.getUTCMonth()+1,0)).getUTCDate()));return z}if(shifted(months)>y)months--;let d=Math.round((y-shifted(months))/86400000);return `${Math.floor(months/12)} a, ${months%12} m, ${d} d`}
+function profileReport(){return db.nombramientos.map(r=>({docente:refLabel('perfiles',r.id_perfil_deseable),inicio:r.fecha_inicio,fin:r.fecha_vencimiento,estado:vigencia(r),transcurrido:duration(r.fecha_inicio,now()),restante:duration(now(),r.fecha_vencimiento),perfil:r.id_perfil_deseable})).sort((a,b)=>a.fin.localeCompare(b.fin))}
+function render(){if(!session)return;$('nav').innerHTML=nav.filter(n=>allowed(n[0])).map(n=>`<button class="${page===n[0]?'active':''}" onclick="go('${n[0]}')">${icon(n[2])}${n[1]}</button>`).join('');$('crumb').textContent=nav.find(n=>n[0]===page)[1];$('main').innerHTML=`${page==='home'?'':`<div class="rowlinks"><button class="back" onclick="back()">← Regresar</button><button class="back" onclick="go('home')">⌂ Panel principal</button></div>`}<div class="mode">${SERVER?'● Datos del servidor MariaDB':'● Demostración: datos guardados en este navegador'}</div>${lastError?`<div class="notice error">${esc(lastError)} · No se garantiza que los datos estén actualizados.</div>`:''}${page==='home'?dashboard():modulePage()}<footer class="foot"><span>© 2026 · TecNM Campus Cerro Azul · SIGA</span><span>${SERVER?'Versión conectada':'Versión de demostración · almacenamiento local'}</span></footer>`;if($('search'))$('search').oninput=renderTable;if($('period'))$('period').onchange=renderTable;if($('departmentFilter'))$('departmentFilter').onchange=renderTable;renderTable()}
+function dashboard(){let stats=[['Docentes registrados',db.docentes.length,'users','teachers'],['Cuerpos académicos',db.cuerpos.length,'school','groups'],['Perfiles vigentes',new Set(profileReport().filter(r=>r.estado==='Vigente').map(r=>r.perfil)).size,'award','profiles'],['Convocatorias abiertas',db.convocatorias.filter(r=>Number(r.estado_convocatoria)&&r.fecha_inicio<=now()&&r.fecha_cierre>=now()).length,'calendar','calls']];return `<div class="heading"><div><div class="eyebrow">Gestión académica institucional</div><h1>Panel principal</h1><p>Bienvenido a SIGA · ${esc(session.roleName)}</p></div><button class="secondary" onclick="go('home',0,false)">↻ Actualizar</button></div><div class="hero"><div><h2>Sistema Integral de Gestión Académica</h2><p>Administra docentes, cuerpos académicos, perfiles deseables y convocatorias.</p></div>${has('docentes')?'<button class="primary" onclick="go(\'teachers\').then(()=>edit(-1))">+ Registrar docente</button>':''}</div><div class="stats">${stats.map(r=>`<div class="stat"><div class="stat-icon">${icon(r[2])}</div><span>${r[0]}</span><strong>${r[1]}</strong><button class="secondary" onclick="go('${r[3]}')">Consultar →</button></div>`).join('')}</div><div class="panel"><div class="toolbar"><h2>Próximos vencimientos</h2><button class="secondary" onclick="go('reports')">Ver reportes →</button></div><div class="table-scroll">${makeTable(['Docente / perfil','Fecha de vencimiento','Estado'],profileReport().filter(r=>r.fin>=now()&&days(now(),r.fin)<=90).slice(0,5).map(r=>[r.docente,r.fin,r.estado]),false)}</div></div>`}
+const current=()=>tabs[page]?.[tab];
+function modulePage(){let k=current(),report=page==='reports',matrix=k==='permisos';return `<div class="heading"><div><h1>${nav.find(n=>n[0]===page)[1]}</h1><p>${esc(title(k))}</p></div><button class="secondary" onclick="go(page,tab,false)">↻ Actualizar datos</button></div><div class="tabs">${tabs[page].map((v,i)=>`<button class="${tab===i?'active':''}" onclick="go(page,${i})">${esc(title(v))}</button>`).join('')}</div>${k==='docentes'&&page==='teachers'?'<div class="notice">Registra el número de tarjeta institucional y selecciona un departamento. Puedes crear departamentos desde la pestaña correspondiente.</div>':''}${k==='integrantes'?'<div class="notice">Un cuerpo debe tener al menos tres integrantes oficiales para confirmar su integración. Los colaboradores no cuentan.</div>':''}${k==='nombramientos'||k==='nombramientos_cuerpo'?'<div class="notice">Cada renovación se registra como un nuevo nombramiento. La referencia al PDF no equivale a subir un archivo.</div>':''}${k==='usuarios'&&!SERVER?'<div class="notice">Las cuentas de demostración son fijas. La administración de usuarios reales está disponible en la versión de servidor.</div>':''}${matrix?`<div class="panel"><div class="toolbar"><h2>Permisos propuestos</h2></div><div class="table-scroll">${makeTable(['Función','Representante','Subdirector','Directora'],[['Consultar información','Sí','Sí','Sí'],['Gestionar docentes','Sí','No','No'],['Gestionar cuerpos','Sí','Sí','No'],['Gestionar perfiles','Sí','No','No'],['Gestionar convocatorias','Sí','Sí','No'],['Registrar participaciones','Sí','No','No'],['Administrar usuarios','No','Sí','No']],false)}</div><p class="count">Matriz propuesta en la arquitectura, sujeta a validación.</p></div>`:`<div class="panel"><div class="toolbar"><div class="search">${icon('search')}<input id="search" placeholder="Buscar registros…" aria-label="Buscar registros"></div>${k==='docentes'?`<select id="departmentFilter" class="secondary" aria-label="Departamento"><option value="">Todos los departamentos</option>${db.departamentos.map(r=>`<option value="${r.id_departamento}">${esc(r.nombre_departamento)}</option>`).join('')}</select>`:''}${k==='vencimientos'?'<select class="secondary" id="period"><option value="30">30 días</option><option value="90" selected>90 días</option><option value="365">365 días</option></select>':''}${canEdit(k)?`<button class="primary" onclick="edit(-1)">+ ${k==='docentes'?'Registrar docente':'Nuevo registro'}</button>`:''}<button class="secondary" onclick="exportCsv()">${icon('download')} CSV (Excel)</button><button class="secondary" onclick="window.print()">Imprimir / PDF</button></div><div id="tableArea" class="table-scroll"></div><div class="count" id="count"></div></div>`}`}
+function dataView(){let k=current();if(!k||k==='permisos')return null;let cols,rows,ids=[];if(k==='vencimientos'||k==='vigentes'){cols=['Docente / perfil','Inicio','Vencimiento','Estado','Transcurrido','Restante'];let p=profileReport().filter(r=>k==='vigentes'?r.estado==='Vigente':r.fin>=now()&&days(now(),r.fin)<=Number($('period')?.value||90));rows=p.map(r=>[r.docente,r.inicio,r.fin,r.estado,r.transcurrido,r.restante]);ids=p.map((_,i)=>i)}else{let m=schema[k];cols=m.fields.map(f=>f.label);if(k==='nombramientos'||k==='nombramientos_cuerpo')cols.push('Vigencia','Transcurrido','Restante');if(k==='cuerpos')cols.push('Integración');if(k==='participaciones')cols.push('Actualización del resultado');rows=db[k].map(r=>{let a=m.fields.map(f=>display(f,r[f.key]));if(k==='nombramientos'||k==='nombramientos_cuerpo')a.push(vigencia(r),duration(r.fecha_inicio,now()),duration(now(),r.fecha_vencimiento||r.fecha_fin));if(k==='cuerpos'){let n=db.integrantes.filter(x=>String(x.id_cuerpo)===String(r.id_cuerpo)).length;a.push(n>=3?`${n} · Cumple mínimo`:`${n} de 3 · Pendiente`)}if(k==='participaciones')a.push(r.fecha_actualizacion_resultado||'—');return a});ids=rows.map((_,i)=>i)}let q=($('search')?.value||'').trim().toLocaleLowerCase('es-MX'),dep=$('departmentFilter')?.value;let keep=ids.map((id,i)=>({id,r:rows[i]})).filter(x=>x.r.join(' ').toLocaleLowerCase('es-MX').includes(q)&&(!dep||String(db.docentes[x.id].id_departamento)===dep));return {cols,rows:keep.map(x=>x.r),ids:keep.map(x=>x.id)}}
+function makeTable(cols,rows,editable,ids=[]){return `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}${editable?'<th>Acciones</th>':''}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}${editable?`<td><button class="secondary" onclick="edit(${ids[i]})">Editar</button></td>`:''}</tr>`).join(''):`<tr><td colspan="${cols.length+(editable?1:0)}" class="empty">No hay registros. ${editable?'Agrega un nuevo registro para comenzar.':''}</td></tr>`}</tbody></table>`}
+function renderTable(){if(!$('tableArea'))return;let v=dataView();$('tableArea').innerHTML=makeTable(v.cols,v.rows,canEdit(current()),v.ids);$('count').textContent=`${v.rows.length} registro(s)`}
+function fieldHTML(f,r,locked){let value=r[f.key]??(f.type==='date'?now():f.type==='bool'?1:'');const common=`name="${f.key}" ${f.required?'required':''} ${locked?'disabled':''}`;let html;if(f.type==='ref'||f.type==='enum'||f.type==='bool'){let opts=f.type==='ref'?db[f.extra].map(x=>[x[schema[f.extra].pk[0]],refLabel(f.extra,x[schema[f.extra].pk[0]])]):f.type==='bool'?[[1,'Activo'],[0,'Inactivo']]:f.extra.map(x=>[x,x]);html=`<select ${common}><option value="">${f.required?'Selecciona…':'Sin asignar'}</option>${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(value)?'selected':''}>${esc(l)}</option>`).join('')}</select>${f.type==='ref'&&!opts.length?'<small class="error">Primero registra el catálogo relacionado.</small>':''}`}else{html=`<input ${common} type="${f.type}" value="${esc(value)}" ${f.type==='number'?`min="1" max="${f.extra}" step="1"`:['text','email'].includes(f.type)?`maxlength="${f.extra}"`:''}>`}return `<label>${esc(f.label)}${f.required?' *':''}${html}</label>`}
+function edit(i){const k=current();if(!canEdit(k)||editing)return;let m=schema[k],r=i<0?{}:db[k][i];if(!r)return;let orig=i<0?null:Object.fromEntries(m.pk.map(pk=>[pk,r[pk]]));$('dialog').innerHTML=`<button class="back" onclick="closeModal()">← Regresar</button><h2 id="dialogTitle">${i<0?'Registrar':'Editar'} · ${esc(title(k))}</h2><p>Completa los campos obligatorios (*).</p><form id="editor"><div class="fields">${m.fields.map(f=>fieldHTML(f,r,i>=0&&m.pk.includes(f.key))).join('')}${k==='usuarios'?`<label>${i<0?'Contraseña *':'Nueva contraseña (opcional)'}<input type="password" name="password" minlength="12" maxlength="128" ${i<0?'required':''} autocomplete="new-password"></label>`:''}</div><p class="error" id="formError" role="alert"></p><div class="actions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button class="primary" type="submit">Guardar cambios</button></div></form>`;$('modal').classList.add('open');$('editor').onsubmit=async e=>{e.preventDefault();editing=true;let b=e.target.querySelector('button[type=submit]');b.disabled=true;try{let fd=new FormData(e.target),v={};for(const f of m.fields){let x=orig&&m.pk.includes(f.key)?r[f.key]:String(fd.get(f.key)??'').trim();if(f.required&&String(x)==='')throw Error('Completa '+f.label);v[f.key]=['number','ref','bool'].includes(f.type)?(x===''?null:Number(x)):x;if(f.type==='ref'&&v[f.key]!=null&&!db[f.extra].some(y=>String(y[schema[f.extra].pk[0]])===String(x)))throw Error('Selecciona un registro válido.')}if(k==='usuarios')v.password=fd.get('password');validate(k,v);if(SERVER){await api('save',{key:k,original:orig,values:v});}else{let fresh=readLocal(),list=fresh[k];for(const f of m.fields)if(f.type==='ref'&&v[f.key]!=null&&!fresh[f.extra].some(y=>String(y[schema[f.extra].pk[0]])===String(v[f.key])))throw Error('La referencia ya no existe.');let index=orig?list.findIndex(x=>m.pk.every(pk=>String(x[pk])===String(orig[pk]))):-1;if(orig&&index<0)throw Error('El registro cambió; vuelve a consultar.');if(!orig&&m.auto)v[m.pk[0]]=Math.max(0,...list.map(x=>Number(x[m.pk[0]])))+1;if(list.some((x,j)=>j!==index&&m.pk.every(pk=>String(x[pk])===String(v[pk]))))throw Error('Ya existe un registro con esa clave.');if(k==='cuerpos'&&list.some((x,j)=>j!==index&&x.clave_cuerpo.toLowerCase()===v.clave_cuerpo.toLowerCase()))throw Error('La clave del cuerpo ya existe.');if(k==='perfiles'&&list.some((x,j)=>j!==index&&x.num_tarjeta===v.num_tarjeta))throw Error('El docente ya tiene un perfil. Registra un nombramiento nuevo.');if(k==='participaciones')v.fecha_actualizacion_resultado=v.resultado!==r.resultado&&v.resultado?now():r.fecha_actualizacion_resultado||null;if(orig)list[index]={...list[index],...v};else list.push(v);localStorage.setItem(KEY,JSON.stringify(fresh));db=fresh;}closeModal(true);await refresh();render();notify(SERVER?'Registro guardado en MariaDB.':'Registro guardado en este navegador.');}catch(err){$('formError').textContent=err.message;}finally{editing=false;b.disabled=false}}}
+function validate(k,v){if(v.fecha_inicio&&(v.fecha_fin||v.fecha_vencimiento||v.fecha_cierre)&&v.fecha_inicio>(v.fecha_fin||v.fecha_vencimiento||v.fecha_cierre))throw Error('La fecha final no puede ser anterior a la inicial.');if(['integrantes','colaboradores'].includes(k)){let other=k==='integrantes'?'colaboradores':'integrantes';if(db[other].some(x=>String(x.num_tarjeta)===String(v.num_tarjeta)&&String(x.id_cuerpo)===String(v.id_cuerpo)))throw Error('El docente ya tiene otra relación con ese cuerpo.');}}
+function closeModal(force=false){if(editing&&!force)return;$('modal').classList.remove('open')}
+$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function exportCsv(){const v=dataView();if(!v)return;let safe=x=>{x=String(x??'');return '"'+(/^[=+\-@\t\r]/.test(x)?"'"+x:x).replaceAll('"','""')+'"'};let content=[v.cols,...v.rows].map(r=>r.map(safe).join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='SIGA_'+current()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+window.addEventListener('storage',e=>{if(!SERVER&&e.key===KEY&&session&&!editing&&!$('modal').classList.contains('open'))go(page,tab,false)});
+
 </script></body></html>
