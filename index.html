@@ -57,6 +57,7 @@
 @media(min-width:801px) and (max-width:1000px){
   #login .login-info{margin-left:calc(20px - 190px - clamp(24px,2.6vw,42px))}
 }
+.delete-record{color:#a52727;border-color:#e5b4b4}.delete-record:hover{background:#fff0f0;border-color:#a52727}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3 M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-4"/></symbol><symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v6c4 3 8 3 12 0v-6 M22 9v8"/></symbol><symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8 M10 9l1 1 3-3"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17 M8 16v-4 M13 16V8 M18 16V5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4v18h6 M13 8l4 4-4 4 M8 12h13"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></symbol><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 17v4h16v-4"/></symbol></defs></svg>
 <div class="login" id="login" style="display:flex">
@@ -886,18 +887,40 @@ function dashboard(){let stats=[['Docentes registrados',db.docentes.length,'user
 const current=()=>tabs[page]?.[tab];
 function modulePage(){let k=current(),report=page==='reports',matrix=k==='permisos';return `<div class="heading"><div><h1>${nav.find(n=>n[0]===page)[1]}</h1><p>${esc(title(k))}</p></div><button class="secondary" onclick="go(page,tab,false)">↻ Actualizar datos</button></div><div class="tabs">${tabs[page].map((v,i)=>`<button class="${tab===i?'active':''}" onclick="go(page,${i})">${esc(title(v))}</button>`).join('')}</div>${k==='docentes'&&page==='teachers'?'<div class="notice">Registra el número de tarjeta institucional y selecciona un departamento. Puedes crear departamentos desde la pestaña correspondiente.</div>':''}${k==='integrantes'?'<div class="notice">Un cuerpo debe tener al menos tres integrantes oficiales para confirmar su integración. Los colaboradores no cuentan.</div>':''}${k==='nombramientos'||k==='nombramientos_cuerpo'?'<div class="notice">Cada renovación se registra como un nuevo nombramiento. La referencia al PDF no equivale a subir un archivo.</div>':''}${k==='usuarios'&&!SERVER?'<div class="notice">La administración de cuentas requiere conexión al servidor.</div>':''}${matrix?`<div class="panel"><div class="toolbar"><h2>Permisos propuestos</h2></div><div class="table-scroll">${makeTable(['Función','Representante','Subdirector','Directora'],[['Consultar información','Sí','Sí','Sí'],['Gestionar docentes','Sí','No','No'],['Gestionar cuerpos','Sí','Sí','No'],['Gestionar perfiles','Sí','No','No'],['Gestionar convocatorias','Sí','Sí','No'],['Registrar participaciones','Sí','No','No'],['Administrar usuarios','No','Sí','No']],false)}</div><p class="count">Matriz propuesta en la arquitectura, sujeta a validación.</p></div>`:`<div class="panel"><div class="toolbar"><div class="search">${icon('search')}<input id="search" placeholder="Buscar registros…" aria-label="Buscar registros"></div>${k==='docentes'?`<select id="departmentFilter" class="secondary" aria-label="Departamento"><option value="">Todos los departamentos</option>${db.departamentos.map(r=>`<option value="${r.id_departamento}">${esc(r.nombre_departamento)}</option>`).join('')}</select>`:''}${k==='vencimientos'?'<select class="secondary" id="period"><option value="30">30 días</option><option value="90" selected>90 días</option><option value="365">365 días</option></select>':''}${canEdit(k)?`<button class="primary" onclick="edit(-1)">+ ${k==='docentes'?'Registrar docente':'Nuevo registro'}</button>`:''}<button class="secondary" onclick="exportCsv()">${icon('download')} CSV (Excel)</button><button class="secondary" onclick="exportPdf()">${icon('download')} Descargar PDF</button></div><div id="tableArea" class="table-scroll"></div><div class="count" id="count"></div></div>`}`}
 function dataView(){let k=current();if(!k||k==='permisos')return null;let cols,rows,ids=[];if(k==='vencimientos'||k==='vigentes'){cols=['Docente / perfil','Inicio','Vencimiento','Estado','Transcurrido','Restante'];let p=profileReport().filter(r=>k==='vigentes'?r.estado==='Vigente':r.fin>=now()&&days(now(),r.fin)<=Number($('period')?.value||90));rows=p.map(r=>[r.docente,r.inicio,r.fin,r.estado,r.transcurrido,r.restante]);ids=p.map((_,i)=>i)}else{let m=schema[k];cols=m.fields.map(f=>f.label);if(k==='cuerpos')cols.unshift('ID del cuerpo');if(k==='nombramientos'||k==='nombramientos_cuerpo')cols.push('Vigencia','Transcurrido','Restante');if(k==='cuerpos')cols.push('Integración');if(k==='participaciones')cols.push('Actualización del resultado');rows=db[k].map(r=>{let a=m.fields.map(f=>display(f,r[f.key]));if(k==='cuerpos')a.unshift(r.id_cuerpo);if(k==='nombramientos'||k==='nombramientos_cuerpo')a.push(vigencia(r),duration(r.fecha_inicio,now()),duration(now(),r.fecha_vencimiento||r.fecha_fin));if(k==='cuerpos'){let n=db.integrantes.filter(x=>String(x.id_cuerpo)===String(r.id_cuerpo)).length;a.push(n>=3?`${n} (cumple el mínimo)`:`${n} de 3 (pendiente)`)}if(k==='participaciones')a.push(r.fecha_actualizacion_resultado||'—');return a});ids=rows.map((_,i)=>i)}let q=($('search')?.value||'').trim().toLocaleLowerCase('es-MX'),dep=$('departmentFilter')?.value;let keep=ids.map((id,i)=>({id,r:rows[i]})).filter(x=>x.r.join(' ').toLocaleLowerCase('es-MX').includes(q)&&(!dep||String(db.docentes[x.id].id_departamento)===dep));return {cols,rows:keep.map(x=>x.r),ids:keep.map(x=>x.id)}}
-function makeTable(cols,rows,editable,ids=[]){return `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}${editable?'<th>Acciones</th>':''}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}${editable?`<td><button class="secondary" onclick="edit(${ids[i]})">Editar</button>${canDeleteDocente()&&Number.isInteger(Number(db.docentes[ids[i]]?.Num_tarjeta))?` <button class="secondary" style="color:#a52727;border-color:#e5b4b4" onclick="deleteDocente(${Number(db.docentes[ids[i]].Num_tarjeta)})">Eliminar</button>`:''}</td>`:''}</tr>`).join(''):`<tr><td colspan="${cols.length+(editable?1:0)}" class="empty">No hay registros. ${editable?'Agrega un nuevo registro para comenzar.':''}</td></tr>`}</tbody></table>`}
-function canDeleteDocente(){return !SERVER&&page==='teachers'&&current()==='docentes'&&session?.role==='R'&&canEdit('docentes');}
-function deleteDocente(id){
-  if(!canDeleteDocente()||editing||!Number.isInteger(id))return;
+function makeTable(cols,rows,editable,ids=[]){return `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}${editable?'<th>Acciones</th>':''}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}${editable?`<td><button class="secondary" onclick="edit(${ids[i]})">Editar</button>${deleteButton(current(),ids[i])}</td>`:''}</tr>`).join(''):`<tr><td colspan="${cols.length+(editable?1:0)}" class="empty">No hay registros. ${editable?'Agrega un nuevo registro para comenzar.':''}</td></tr>`}</tbody></table>`}
+// Eliminación individual: solo módulos operativos y permisos de la sesión local.
+const deletableModules=new Set(['docentes','departamentos','cuerpos','integrantes','colaboradores','especialidades','lineas','nombramientos_cuerpo','perfiles','nombramientos','convocatorias','participaciones','tipos']);
+const historicalModules=new Set(['nombramientos','nombramientos_cuerpo','participaciones']);
+function canDeleteRecord(k){return !SERVER&&!!session&&page!=='reports'&&current()===k&&deletableModules.has(k)&&canEdit(k);}
+function recordKeys(k,row){return schema[k].pk.map(pk=>Number(row[pk]));}
+function validKeys(k,keys){return Array.isArray(keys)&&keys.length===schema[k].pk.length&&keys.every(n=>Number.isInteger(n)&&n>0&&n<=2147483647);}
+function matchesKeys(k,row,keys){return schema[k].pk.every((pk,i)=>Number(row[pk])===keys[i]);}
+function deleteButton(k,i){
+  if(!canDeleteRecord(k))return '';
+  const row=db[k][i];if(!row)return '';
+  const keys=recordKeys(k,row);if(!validKeys(k,keys))return '';
+  return ` <button type="button" class="secondary delete-record" onclick="deleteRecord('${k}',[${keys.join(',')}])">Eliminar</button>`;
+}
+function linkedRecords(k,keys,data){
+  return Object.entries(schema).filter(([child,m])=>m.fields.some(f=>f.type==='ref'&&f.extra===k&&data[child].some(row=>row[f.key]!=null&&Number(row[f.key])===keys[0]))).map(([child,m])=>m.title);
+}
+function deleteRecord(k,keys){
+  if(!canDeleteRecord(k)||editing||!validKeys(k,keys))return;
   try{
-    const fresh=readLocal(),row=fresh.docentes.find(r=>Number(r.Num_tarjeta)===id);
-    if(!row)throw Error('El docente ya no existe. Actualiza los datos.');
-    const linked=Object.entries(schema).filter(([k,m])=>m.fields.some(f=>f.type==='ref'&&f.extra==='docentes'&&fresh[k].some(r=>r[f.key]!=null&&Number(r[f.key])===id)));
-    if(linked.length)throw Error('No se puede eliminar: el docente tiene registros relacionados en '+linked.map(([k,m])=>m.title).join(', ')+'.');
-    if(!confirm('¿Eliminar a '+[row.nombre,row.apellido_paterno,row.apellido_materno].join(' ')+' (tarjeta '+id+')? Esta acción no se puede deshacer.'))return;
-    fresh.docentes=fresh.docentes.filter(r=>Number(r.Num_tarjeta)!==id);
-    localStorage.setItem(KEY,JSON.stringify(fresh));db=fresh;renderTable();notify('Docente eliminado correctamente.');
+    let fresh=readLocal(),row=fresh[k].find(r=>matchesKeys(k,r,keys));
+    if(!row)throw Error('El registro ya no existe. Actualiza los datos.');
+    const checkLinks=data=>{const linked=linkedRecords(k,keys,data);if(linked.length)throw Error('No se puede eliminar: existen registros relacionados en '+linked.join(', ')+'.');};
+    checkLinks(fresh);
+    const description=schema[k].label.map(field=>row[field]).filter(v=>v!=null).join(' / ');
+    const warning=historicalModules.has(k)?' Este registro forma parte del historial. Elimínalo únicamente si fue capturado por error.':'';
+    if(!confirm('¿Eliminar el registro de '+title(k)+' ('+description+')? Esta acción no se puede deshacer.'+warning))return;
+    if(!canDeleteRecord(k)||editing)return;
+    // Releer después de confirmar por si otra pestaña modificó la información.
+    fresh=readLocal();const currentRow=fresh[k].find(r=>matchesKeys(k,r,keys));
+    if(!currentRow||JSON.stringify(currentRow)!==JSON.stringify(row))throw Error('El registro cambió. Actualiza los datos antes de eliminarlo.');
+    checkLinks(fresh);
+    fresh[k]=fresh[k].filter(r=>!matchesKeys(k,r,keys));
+    localStorage.setItem(KEY,JSON.stringify(fresh));db=fresh;renderTable();notify('Registro eliminado correctamente.');
   }catch(err){notify(err.message);}
 }
 function renderTable(){if(!$('tableArea'))return;let v=dataView();$('tableArea').innerHTML=makeTable(v.cols,v.rows,canEdit(current()),v.ids);$('count').textContent=`${v.rows.length} registro(s)`}
