@@ -58,6 +58,9 @@
   #login .login-info{margin-left:calc(20px - 190px - clamp(24px,2.6vw,42px))}
 }
 .delete-record{color:#a52727;border-color:#e5b4b4}.delete-record:hover{background:#fff0f0;border-color:#a52727}
+
+/* Diálogo de exportación de reportes */
+.export-name{display:flex;align-items:center;gap:0;border:1px solid #cfd9e5;border-radius:7px;overflow:hidden;background:#f3f6fa}.export-name input{border:0!important;border-radius:0!important;min-width:0;flex:1}.export-name span{padding:10px 12px;color:#64758a;font-weight:500}.export-hint{font-size:12px!important;color:#64758a;line-height:1.55;margin:0!important}.export-actions{flex-wrap:wrap}.export-actions .primary{margin-top:0}
 </style></head><body><svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
 <symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10H3z M9 20v-7h6v7"/></symbol><symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3 M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z M9 12l2 2 4-4"/></symbol><symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v6c4 3 8 3 12 0v-6 M22 9v8"/></symbol><symbol id="award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8 14l-2 8 6-3 6 3-2-8 M10 9l1 1 3-3"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4 M17 3v4 M3 10h18 M8 14h2 M14 14h2 M8 17h2"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17 M8 16v-4 M13 16V8 M18 16V5"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol><symbol id="logout" viewBox="0 0 24 24"><path d="M10 3H4v18h6 M13 8l4 4-4 4 M8 12h13"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol><symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></symbol><symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12 M7 10l5 5 5-5 M4 17v4h16v-4"/></symbol></defs></svg>
 <div class="login" id="login" style="display:flex">
@@ -963,8 +966,59 @@ function makeReportPdf(v, reportTitle, date){
   const xref=pdf.length;pdf+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`;for(let i=1;i<objs.length;i++)pdf+=`${String(offsets[i]).padStart(10,'0')} 00000 n \n`;pdf+=`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
   return new Blob([pdf],{type:'application/pdf'});
 }
-function exportPdf(){try{const v=dataView();if(!v)return;const blob=makeReportPdf(v,title(current()),new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeZone:'America/Mexico_City'}).format(new Date()));const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='SIGA_'+current()+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch(e){notify('No se pudo generar el PDF. '+e.message)}}
-function exportCsv(){const v=dataView();if(!v)return;let safe=x=>{x=String(x??'');return '"'+(/^[=+\-@\t\r]/.test(x)?"'"+x:x).replaceAll('"','""')+'"'};let content=[v.cols,...v.rows].map(r=>r.map(safe).join(',')).join('\r\n'),url=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=url;a.download='SIGA_'+current()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+// Guardar reportes en una ubicación elegida por el usuario.
+function exportPdf(){openExportDialog('pdf')}
+function exportCsv(){openExportDialog('csv')}
+function openExportDialog(ext){
+  if(!session||editing||!['pdf','csv'].includes(ext))return;
+  try{
+    const v=dataView();if(!v)return;
+    const format=ext==='pdf'?'PDF':'CSV (Excel)',mime=ext==='pdf'?'application/pdf':'text/csv';
+    const defaultName='SIGA_'+current();
+    let blob;
+    if(ext==='pdf'){
+      blob=makeReportPdf(v,title(current()),new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeZone:'America/Mexico_City'}).format(new Date()));
+    }else{
+      const safe=x=>{x=String(x??'');return '"'+(/^[=+\-@\t\r]/.test(x)?"'"+x:x).replaceAll('"','""')+'"'};
+      const content=[v.cols,...v.rows].map(r=>r.map(safe).join(',')).join('\r\n');
+      blob=new Blob(['\uFEFF'+content],{type:'text/csv;charset=utf-8'});
+    }
+    const pickerAvailable=typeof window.showSaveFilePicker==='function'&&window.isSecureContext;
+    $('dialog').innerHTML=`<h2 id="dialogTitle">Guardar archivo ${format}</h2><p>Selecciona el nombre y la ubicación donde deseas guardar el reporte.</p><form id="exportForm"><div class="fields"><label>Nombre del archivo<div class="export-name"><input id="exportName" value="${esc(defaultName)}" required maxlength="120" autocomplete="off"><span>.${ext}</span></div></label><label>Tipo de archivo<input value="${format}" readonly></label><p id="exportHint" class="export-hint">${pickerAvailable?'Presiona Examinar… para elegir una carpeta y guardar el archivo.':'Este navegador no permite seleccionar la carpeta directamente. Activa la opción de preguntar dónde guardar cada descarga en la configuración de descargas.'}</p></div><p class="error" id="exportError" role="alert"></p><div class="actions export-actions"><button type="button" class="secondary" onclick="closeModal()">Cancelar</button><button type="button" class="secondary" id="directExport">Descargar</button><button class="primary" type="submit" id="browseExport">${icon('download')} Examinar…</button></div></form>`;
+    $('modal').classList.add('open');
+    const form=$('exportForm'),nameInput=$('exportName'),browse=$('browseExport'),direct=$('directExport'),hint=$('exportHint'),error=$('exportError');
+    function filename(){
+      let n=nameInput.value.trim().replace(/\.(pdf|csv)$/i,'').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/g,'');
+      if(!n||/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(n))throw Error('Escribe un nombre de archivo válido.');
+      return n+'.'+ext;
+    }
+    function fallback(){
+      if(!form.reportValidity())return;
+      let url;
+      try{const name=filename();url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);closeModal(true);notify('Descarga solicitada. Revisa las descargas de tu navegador.');}catch(e){if(url)URL.revokeObjectURL(url);error.textContent=e.message;}
+    }
+    direct.onclick=fallback;
+    form.onsubmit=async e=>{
+      e.preventDefault();if(editing)return;error.textContent='';
+      let name;try{name=filename()}catch(err){error.textContent=err.message;return;}
+      if(!pickerAvailable){hint.textContent='Para elegir la ubicación, activa Preguntar dónde guardar cada archivo antes de descargarlo en la configuración de descargas del navegador. Después pulsa Descargar.';return;}
+      editing=true;browse.disabled=true;direct.disabled=true;
+      let writer;
+      try{
+        // Debe ejecutarse directamente tras pulsar Examinar, con activación del usuario.
+        const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:format,accept:{[mime]:['.'+ext]}}],excludeAcceptAllOption:true});
+        writer=await handle.createWritable();await writer.write(blob);await writer.close();writer=null;
+        closeModal(true);notify('Archivo guardado correctamente.');
+      }catch(err){
+        if(writer){try{await writer.abort()}catch{}}
+        if(err.name==='AbortError'){hint.textContent='Selección cancelada. Puedes volver a examinar o cancelar.';}
+        else if(['SecurityError','NotAllowedError','NotSupportedError'].includes(err.name)){hint.textContent='El navegador no permitió elegir la ubicación. Activa la opción de preguntar dónde guardar cada descarga y pulsa Descargar.';}
+        else{error.textContent='No se pudo guardar el archivo. '+err.message;}
+      }finally{editing=false;browse.disabled=false;direct.disabled=false;}
+    };
+    nameInput.focus();nameInput.select();
+  }catch(err){notify('No se pudo generar el archivo. '+err.message);}
+}
 window.addEventListener('storage',e=>{if(!SERVER&&e.key===KEY&&session&&!editing&&!$('modal').classList.contains('open'))go(page,tab,false)});
 
 </script></body></html>
